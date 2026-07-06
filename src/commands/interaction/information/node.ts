@@ -25,14 +25,6 @@ type RuntimeNode = RiffyNode & {
 };
 
 function getNodes(client: NexaClient): RuntimeNode[] {
-  const riffyWithNodeMap = client.riffy as typeof client.riffy & {
-    nodeMap?: Map<string, RuntimeNode>;
-  };
-
-  if (riffyWithNodeMap.nodeMap) {
-    return Array.from(riffyWithNodeMap.nodeMap.values());
-  }
-
   return Array.from(client.riffy.nodes.values()) as RuntimeNode[];
 }
 

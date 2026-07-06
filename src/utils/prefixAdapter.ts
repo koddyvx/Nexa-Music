@@ -49,6 +49,11 @@ function parseOptionValues(command: SlashCommand, args: string[]): Map<string, s
   return values;
 }
 
+function extractUserIdFromMention(raw: string): string | null {
+  const match = raw.match(/^<@!?(\d+)>$/);
+  return match ? match[1] : null;
+}
+
 function createMessageInteraction(command: SlashCommand, message: Message, args: string[]) {
   const parsed = parseOptionValues(command, args);
   const channel = message.channel as Message["channel"] & { send: (options: MessageCreateOptions) => Promise<Message> };
@@ -88,8 +93,15 @@ function createMessageInteraction(command: SlashCommand, message: Message, args:
         }
         return typeof value === "number" && Number.isInteger(value) ? value : null;
       },
-      getUser(): User | null {
-        return null;
+      getUser(name: string): User | null {
+        const value = parsed.get(name);
+        if (typeof value !== "string") return null;
+        const userId = extractUserIdFromMention(value);
+        if (userId) return message.guild?.members.cache.get(userId)?.user ?? null;
+        const member = message.guild?.members.cache.find(
+          (m) => m.user.username.toLowerCase() === value.toLowerCase() || m.displayName.toLowerCase() === value.toLowerCase()
+        );
+        return member?.user ?? null;
       },
     },
     inGuild(): boolean {
@@ -150,7 +162,7 @@ export function createPrefixAdapter(command: SlashCommand): PrefixCommand {
         return;
       }
 
-      const interaction = createMessageInteraction(command, message, args) as never;
+      const interaction = createMessageInteraction(command, message, args) as unknown as import("discord.js").ChatInputCommandInteraction;
       await command.run(client, interaction);
     },
   };

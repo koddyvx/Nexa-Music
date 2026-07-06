@@ -20,10 +20,7 @@ const command: SlashCommand = {
     const guilds = client.guilds.cache.size;
     const users = client.guilds.cache.reduce((total, guild) => total + guild.memberCount, 0);
     const players = client.riffy.players.size;
-    const runtimeNodes = Array.from(((client.riffy as typeof client.riffy & {
-      nodeMap?: Map<string, { connected?: boolean; isConnected?: boolean }>;
-    }).nodeMap ?? new Map()).values());
-    const connectedNodes = runtimeNodes.filter((node) => node.connected ?? node.isConnected).length;
+    const connectedNodes = client.riffy.nodes.filter((node) => node.isConnected).size;
     const uptime = process.uptime();
     const days = Math.floor(uptime / 86400);
     const hours = Math.floor((uptime % 86400) / 3600);
@@ -34,7 +31,7 @@ const command: SlashCommand = {
         eyebrow: "Nexa Music",
         title: "About Nexa Music",
         lines: [
-          "Nexa Music is a Discord playback bot powered by Lavalink v4 and Riffy.",
+          "Nexa Music v3 is a Discord playback bot powered by Lavalink v4 and Riffy.",
           `Servers connected: ${guilds}`,
           `Users reached: ${users}`,
           `Active players: ${players}`,

@@ -51,6 +51,6 @@ export default function registerTrackStart(client: NexaClient): void {
       components: [panel] as any,
     });
 
-    player.message = message as never;
+    player.message = message as import("discord.js").Message;
   });
 }

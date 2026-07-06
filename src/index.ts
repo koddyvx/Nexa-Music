@@ -64,6 +64,7 @@ client.riffy = new Riffy(client, client.config.nodes, {
 });
 
 printBanner();
+log("info", "version", "Nexa Music v3.0.0 starting up");
 
 process.on("unhandledRejection", (reason, promise) => {
   log("error", "process", "Unhandled promise rejection", { reason, promise });
@@ -83,11 +84,6 @@ client.on("error", (error) => {
 
 client.on("shardError", (error, shardId) => {
   log("error", "shard", `Shard ${shardId} error`, error);
-});
-
-client.riffy.on("nodeError", (node, error) => {
-  const nodeName = (node as { name?: string }).name ?? "unknown";
-  log("error", "riffy", `Node ${nodeName} reported an error`, error);
 });
 
 client.on("shardReady", async () => {

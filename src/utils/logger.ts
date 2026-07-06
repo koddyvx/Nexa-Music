@@ -44,11 +44,10 @@ export function printBanner(): void {
   const rose = "\u001b[38;5;203m";
   const soft = "\u001b[38;5;217m";
 
-  console.log(`${red}¦¦¦+   ¦¦+¦¦¦¦¦¦¦+¦¦+  ¦¦+ ¦¦¦¦¦+ ${reset}`);
-  console.log(`${rose}¦¦¦¦+  ¦¦¦¦¦+----++¦¦+¦¦++¦¦+--¦¦+${reset}`);
-  console.log(`${soft}¦¦+¦¦+ ¦¦¦¦¦¦¦¦+   +¦¦¦++ ¦¦¦¦¦¦¦¦${reset}`);
-  console.log(`${rose}¦¦¦+¦¦+¦¦¦¦¦+--+   ¦¦+¦¦+ ¦¦+--¦¦¦${reset}`);
-  console.log(`${red}¦¦¦ +¦¦¦¦¦¦¦¦¦¦¦¦+¦¦++ ¦¦+¦¦¦  ¦¦¦${reset}`);
-  console.log(`${soft}+-+  +---++------++-+  +-++-+  +-+${reset}`);
-  console.log(`${dim}Nexa Music console online${reset}`);
+  console.log(`${red}NN   NEEEE  XX   XA    AA  ${reset}`);
+  console.log(`${rose}NN  NE   EE  XX  AAAA  AAAA${reset}`);
+  console.log(`${soft}NNNNE   EEEE XX AA  AA AA  ${reset}`);
+  console.log(`${rose}NN NNE  EEE  XX AAAAAAAA   ${reset}`);
+  console.log(`${red}NN  NNEEEE   XX AA    AA   ${reset}`);
+  console.log(`${soft}Nexa Music v3 | console online${reset}`);
 }
