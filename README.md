@@ -1,11 +1,11 @@
-# 🎵 Nexa Music v2
+# Nexa Music v3
 
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=E63946&height=220&section=header&text=Nexa%20Music%20v2&fontSize=52&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=TypeScript%20Discord%20Music%20Bot%20%7C%20Riffy%20%2B%20Lavalink%20v4%20%7C%20Components%20V2&descAlignY=60&descAlign=50" alt="Nexa Music v2 banner" />
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=E63946&height=220&section=header&text=Nexa%20Music%20v3&fontSize=52&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=TypeScript%20Discord%20Music%20Bot%20%7C%20Riffy%20%2B%20Lavalink%20v4%20%7C%20Components%20V2&descAlignY=60&descAlign=50" alt="Nexa Music v3 banner" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/koddyvx/Nexa-Music"><img src="https://img.shields.io/badge/Release-v2.0.0-E63946?style=for-the-badge" alt="Release v2.0.0" /></a>
+  <a href="https://github.com/koddyvx/Nexa-Music"><img src="https://img.shields.io/badge/Release-v3.0.0-E63946?style=for-the-badge" alt="Release v3.0.0" /></a>
   <a href="https://bun.sh"><img src="https://img.shields.io/badge/Bun-1.2%2B-111111?style=for-the-badge&logo=bun&logoColor=white" alt="Bun 1.2+" /></a>
   <a href="https://nodejs.org"><img src="https://img.shields.io/badge/Node.js-18%2B-339933?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js 18+" /></a>
   <a href="https://www.typescriptlang.org"><img src="https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5.x" /></a>
@@ -21,28 +21,40 @@
 </p>
 
 <p align="center">
-  <b>🎧 Modern Discord music bot with typed architecture, polished music panels, playlist persistence, and production-ready Lavalink flow.</b>
+  <b>Modern Discord music bot with typed architecture, polished music panels, playlist persistence, and production-ready Lavalink flow.</b>
 </p>
 
-## 🎼 Overview
+## Overview
 
-Nexa Music v2 is a TypeScript Discord music bot built on `discord.js` v14, `riffy`, and Lavalink v4. It focuses on clean interaction design, stronger runtime safety, and a more scalable codebase than the older JavaScript builds.
+Nexa Music v3 is a TypeScript Discord music bot built on `discord.js` v14, `riffy`, and Lavalink v4. It focuses on clean interaction design, stronger runtime safety, and a scalable codebase.
 
-This release introduces a full TypeScript migration, Components V2 panel helpers, SQLite persistence through Drizzle ORM, hybrid slash/prefix command support, and better node and playback state handling.
+v3 introduces four new commands (`/search`, `/bassboost`, `/speed`, `/grab`), full environment variable configuration, bug fixes for prefix adapter user resolution and duplicate handlers, improved queue display, and zero TypeScript type errors.
 
-## ✨ What's New In v2
+## What's New In v3
+
+| Area | Changes |
+| --- | --- |
+| New Commands | `/search`, `/bassboost`, `/speed`, `/grab` |
+| Configuration | All settings configurable via `.env` environment variables |
+| Bug Fixes | Fixed duplicate nodeError handler, prefix adapter `getUser()` returning null, removed `as never` casts |
+| Queue Display | Shows track durations, total queue duration, requester names, handles large queues |
+| Reliability | Uses stable `client.riffy.nodes` API instead of undocumented internals |
+| Type Safety | Zero `tsc` errors across the entire codebase |
+| Cleanup | Removed unused `pretty-ms` dependency, pinned `discord.js@14.21.0` |
+
+## What's Inherited From v2
 
 | Area | Highlights |
 | --- | --- |
-| 🎨 UI | Full Components V2 panel-based replies and richer playback messaging |
-| 🧠 Type Safety | Full JS to TS migration with typed client, commands, events, and storage |
-| 🎵 Playback | Track control buttons, improved autoplay logic, pause/resume sync, and queue flow cleanup |
-| 💾 Persistence | SQLite storage for playlists and guild 24/7 settings |
-| 🧩 Commands | Recursive command loading and hybrid prefix/slash support |
-| 📊 Diagnostics | Improved node stats, health views, and collector timeout handling |
-| 🔁 Reliability | Better reconnect handling and safer player state checks |
+| UI | Full Components V2 panel-based replies and richer playback messaging |
+| Type Safety | Full JS to TS migration with typed client, commands, events, and storage |
+| Playback | Track control buttons, improved autoplay logic, pause/resume sync, and queue flow cleanup |
+| Persistence | SQLite storage for playlists and guild 24/7 settings |
+| Commands | Recursive command loading and hybrid prefix/slash support |
+| Diagnostics | Improved node stats, health views, and collector timeout handling |
+| Reliability | Better reconnect handling and safer player state checks |
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 <p align="center">
   <img src="https://skillicons.dev/icons?i=typescript,nodejs,bun,npm,sqlite,github" alt="Tech stack icons" />
@@ -50,16 +62,16 @@ This release introduces a full TypeScript migration, Components V2 panel helpers
 
 | Layer | Tools |
 | --- | --- |
-| 💬 Bot Framework | `discord.js` v14 |
-| 🎶 Audio Layer | `riffy` + Lavalink v4 |
-| 🧠 Language | TypeScript |
-| 🗄️ Storage | `better-sqlite3` + Drizzle ORM |
-| 🎛️ UI System | Discord Components V2 |
-| 🔐 Config | `dotenv` |
-| 📈 Integrations | Top.gg SDK, Genius Lyrics API |
-| 🧱 Architecture | Typed commands, events, handlers, storage, and utils |
+| Bot Framework | `discord.js` v14 |
+| Audio Layer | `riffy` + Lavalink v4 |
+| Language | TypeScript |
+| Storage | `better-sqlite3` + Drizzle ORM |
+| UI System | Discord Components V2 |
+| Config | `dotenv` with full `.env` support |
+| Integrations | Top.gg SDK, Genius Lyrics API |
+| Architecture | Typed commands, events, handlers, storage, and utils |
 
-## 🌍 Supported Music Sources
+## Supported Music Sources
 
 <p align="center">
   <img src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube" />
@@ -72,16 +84,25 @@ This release introduces a full TypeScript migration, Components V2 panel helpers
 
 Supported platforms depend on your Lavalink configuration and plugins.
 
-## 🎹 Feature Set
+## Feature Set
 
-### 🎵 Music
+### Music
 
-- `/play`, `/skip`, `/stop`, `/pause`, `/resume`, `/queue`, `/seek`, `/shuffle`
-- Now playing panels with interactive control buttons
-- Autoplay improvements and stronger current-track checks
-- 24/7 mode with persisted guild settings
+- `/play` - Search and queue tracks or playlists
+- `/search` - Interactive search with button selectors **(NEW in v3)**
+- `/skip`, `/stop`, `/pause`, `/resume`
+- `/queue` - Improved display with durations and totals **(Updated in v3)**
+- `/seek`, `/shuffle`, `/loop`, `/volume`
+- `/nowplaying` - Now playing panels with interactive control buttons
+- `/autoplay` - Autoplay with stronger current-track checks
+- `/247` - 24/7 mode with persisted guild settings
+- `/join`, `/leave`, `/clear`, `/remove`, `/previous`
+- `/bassboost` - Bass boost presets **(NEW in v3)**
+- `/speed` - Playback speed control **(NEW in v3)**
+- `/grab` - Save current track to DMs **(NEW in v3)**
+- `/lyrics` - Auto-scrolling lyric pages
 
-### 📚 Playlist
+### Playlist
 
 - `/playlist-create`
 - `/playlist-add`
@@ -90,7 +111,7 @@ Supported platforms depend on your Lavalink configuration and plugins.
 - `/playlist-remove`
 - `/playlist-delete`
 
-### 📊 Info + Utility
+### Info + Utility
 
 - `/help`
 - `/node`
@@ -100,12 +121,12 @@ Supported platforms depend on your Lavalink configuration and plugins.
 - `/serverinfo`
 - `/uptime`
 
-### 🛡️ Developer
+### Developer
 
 - `/eval`
 - `/shards`
 
-## 🧱 Project Structure
+## Project Structure
 
 ```txt
 src/
@@ -128,7 +149,7 @@ src/
   utils/
 ```
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Clone the repository
 
@@ -157,27 +178,34 @@ npm install
 cp .env.example .env
 ```
 
-Minimum:
-
-```env
-TOKEN=your_discord_bot_token
-```
-
-Optional:
-
-- `TOPGG_TOKEN`
-- vote webhook values if used
-- Genius token for lyrics support
-
 ### 4. Configure the bot
 
-Update [src/settings/config.ts]:
+Edit your `.env` file with the following values:
 
-- `clientid`
-- `prefix`
-- Lavalink node `host`, `port`, `password`, and `secure`
-- `developers`
-- `geniusToken`
+```env
+# Required
+TOKEN=your_discord_bot_token
+CLIENT_ID=your_bot_client_id
+
+# Optional
+TOPGG_TOKEN=your_topgg_token
+GENIUS_TOKEN=your_genius_api_token
+DEVELOPER_IDS=875402851986325504
+
+# Bot Settings
+PREFIX=-
+EMBED_COLOR=ff0000
+SEARCH_ENGINE=ytsearch
+
+# Lavalink Node
+NODE_NAME=nexa-1
+NODE_HOST=lava-v4.ajieblogs.eu.org
+NODE_PORT=443
+NODE_PASSWORD=your_lavalink_password
+NODE_SECURE=true
+```
+
+All values have sensible defaults if omitted. See `.env.example` for the full list.
 
 ### 5. Build and run
 
@@ -201,17 +229,17 @@ npm run build
 npm run start:node
 ```
 
-## ⚙️ Requirements
+## Requirements
 
 | Requirement | Version |
 | --- | --- |
-| 🎧 Bun | 1.2+ recommended |
-| 🟢 Node.js | 18+ |
-| ☕ Java | 17+ recommended for Lavalink |
-| 🎛️ Lavalink | v4 |
-| 🤖 Discord Bot | Valid token and application setup |
+| Bun | 1.2+ recommended |
+| Node.js | 18+ |
+| Java | 17+ recommended for Lavalink |
+| Lavalink | v4 |
+| Discord Bot | Valid token and application setup |
 
-## 💾 Database Guide
+## Database Guide
 
 | Item | Path |
 | --- | --- |
@@ -230,48 +258,59 @@ npm run db:push
 npm run db:studio
 ```
 
-## 🎛️ Components V2 UI
+## Components V2 UI
 
 - Shared panel helpers live in `src/utils/discord.ts`
 - Help and node commands use collectors with timeout lock behavior
 - Playback responses are standardized around the same panel system
 
-## 🔁 24/7 + Reconnect Notes
+## 24/7 + Reconnect Notes
 
 - `/247 mode:on` enables persistent 24/7 mode per guild
 - Queue end will not disconnect when 24/7 is enabled
-- Voice disconnects can trigger reconnect handling
+- Voice disconnects trigger reconnect handling
 - Node disconnects retry automatically with logged status
 
-## 📦 Release Notes
+## Release Notes
 
-### `v2.0.0`
+### v3.0.0
 
-- 🎵 Full TypeScript migration
-- 🎨 Advanced Components V2 UI flow
-- 💾 SQLite + Drizzle playlist persistence
-- 🧩 Hybrid prefix/slash command structure
-- 📊 Stronger node diagnostics and player state handling
-- 🔒 Better permission and interaction guards
+- Four new commands: `/search`, `/bassboost`, `/speed`, `/grab`
+- Full environment variable configuration for all settings
+- Fixed duplicate nodeError handler causing double log entries
+- Fixed prefix adapter `getUser()` now resolves mentions and usernames
+- Removed `as never` type casts, replaced with proper type assertions
+- Improved queue display with durations and total time
+- Uses stable `client.riffy.nodes` API instead of undocumented internals
+- Removed unused `pretty-ms` dependency
+- Pinned `discord.js@14.21.0` for stable type compatibility
+- Zero TypeScript type errors across the entire codebase
 
-See [MIGRATION.md](/media/razi/840AA8230AA813E8/RAZI ALL FILES/RAZI EFX GAMEFILES AND CLEOS VC/ALL PROJECTS/Discord Bots/Nexa-Music/MIGRATION.md) for upgrade guidance.
+### v2.0.0
 
-## 🤝 Support
+- Full TypeScript migration
+- Advanced Components V2 UI flow
+- SQLite + Drizzle playlist persistence
+- Hybrid prefix/slash command structure
+- Stronger node diagnostics and player state handling
+- Better permission and interaction guards
+
+## Support
 
 - Discord: https://discord.gg/fbu64BmPFD
 - Open an issue on GitHub
 - Submit a PR with clear change notes
 
-## 📚 Useful Links
+## Useful Links
 
 - Discord bot setup: https://discordjs.guide/preparations/setting-up-a-bot-application.html
 - Lavalink docs: https://lavalink.dev/
 - Riffy package: https://www.npmjs.com/package/riffy
 
-## 📄 License
+## License
 
 This project is licensed under MIT. Please follow Discord and streaming platform terms when deploying publicly.
 
 <p align="center">
-  <b>🎶 Built by KoDdy and Razi under Infinity.</b>
+  <b>Built by KoDdy and Razi under Infinity.</b>
 </p>
